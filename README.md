@@ -60,7 +60,11 @@ Windows 11 + Python 3.12 + NVIDIA GTX 1650 Ti (4 GB) üzerinde denendi. GPU zoru
    python download_data.py         # ~480 MB -> data/raw
    python make_splits.py           # 526 eğitim / 100 doğrulama / 347 test (seed 42)
    ```
-4. **Model ağırlıkları:** Her model ~430 MB olduğundan depoda değildir. _İndirme bağlantısı eklenecek._ Bağlantıdaki klasörü `models/layoutlm_keyword_tesseract/best/` (prototip) ve `models/layoutlm_keyword/best/` (Hedef 1) altına koyun ya da aşağıdaki komutlarla yeniden eğitin.
+4. **Model ağırlıkları:** Her model ~400 MB olduğundan depoda değil, [Releases](https://github.com/SUCUK58/Falafel-Proje/releases/tag/v1.0) bölümündedir:
+   - [`layoutlm_keyword_tesseract.zip`](https://github.com/SUCUK58/Falafel-Proje/releases/download/v1.0/layoutlm_keyword_tesseract.zip): prototip ve `extract_fields` (uçtan uca, test F1 0.5902)
+   - [`layoutlm_keyword.zip`](https://github.com/SUCUK58/Falafel-Proje/releases/download/v1.0/layoutlm_keyword.zip): Hedef 1 yeniden üretimi (yer gerçeği OCR, test F1 0.9303)
+
+   Zip'leri `models/` klasörünün içine açın; `models/layoutlm_keyword_tesseract/best/` ve `models/layoutlm_keyword/best/` oluşur. Ya da aşağıdaki komutlarla modelleri yeniden eğitin.
 
 Bütün yollar ve hiperparametreler `config.yaml`'dadır; Colab/Kaggle'a taşırken genellikle yalnızca `paths` ve `tesseract_cmd` değişir.
 

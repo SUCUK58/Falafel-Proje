@@ -24,3 +24,6 @@ flagged/
 # Ödev-1 öneri PDF'i (kişisel bilgiler içerebilir; eklemek için bu satırı silin)
 Falafel_Odev1_Proje_Onerisi.pdf
 
+
+# GitHub Release'e elle yüklenen model zip'leri
+/release/
