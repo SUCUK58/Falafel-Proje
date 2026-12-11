@@ -1,0 +1,59 @@
+# RestoLayout / Falafel - ortak ayarlar.
+# Colab/Kaggle'a taşırken genellikle yalnızca "paths" ve "tesseract_cmd" değişir.
+# Göreli yollar bu dosyanın bulunduğu klasöre göre çözülür.
+
+seed: 42
+
+paths:
+  raw_dir: data/raw            # indirilen parquet dosyaları
+  splits: splits.json          # 526 eğitim / 100 doğrulama / 347 test
+  processed_dir: data/processed
+  ocr_dir: data/ocr            # Tesseract önbelleği (run_ocr.py)
+  models_dir: models
+  results_dir: results
+  reports_dir: reports
+  tessdata_dir: tessdata       # Tesseract dil dosyaları: eng, osd (kurulumdan birebir kopya), tur
+                               # (tessdata_fast, SHA256 7393381111E1...C6B7). Yönetici izni gerekmez.
+
+tesseract_cmd: "C:/Program Files/Tesseract-OCR/tesseract.exe"   # Colab: /usr/bin/tesseract
+
+data:
+  hf_repo: rth/sroie-2019-v2
+  hf_revision: ede4bd3cd7e687bd5580d0e3f52cda1b4e9bac1c   # sabitlenmiş commit
+  n_val: 100
+
+labels: [COMPANY, DATE, ADDRESS, TOTAL]
+
+extract:                       # extract_fields(image_path) ayarları; A0–A4 deneyleri de bunu kullanır
+  # B planı (öneri Risk 4): Tesseract çıktısıyla eğitilmiş model. Val uçtan uca F1 0.5554
+  # (GT-eğitimli models/layoutlm_keyword: 0.5330), test 0.5902. Hedef 1 (GT OCR, 0.9303)
+  # ise models/layoutlm_keyword ile ölçülür: evaluate.py --model keyword.
+  model_dir: models/layoutlm_keyword_tesseract/best
+  min_conf: 0                  # bu Tesseract güveninin altındaki kelimeler atılır (0-100)
+  lang: eng                    # Tesseract dili. Bütün SROIE sonuçları eng ile ölçüldü; Türkçe fiş
+                               # prototipi için "tur+eng". Model İngilizce fişlerle eğitildi.
+
+train:
+  model_name: microsoft/layoutlm-base-uncased
+  max_len: 512                 # [CLS] + 510 alt-token + [SEP]
+  stride: 128                  # kayan pencerede ardışık pencerelerin örtüşmesi (token)
+  batch_size: 4
+  grad_accum: 4                # etkin batch 16
+  lr: 5.0e-5
+  epochs: 30                   # üst sınır; erken durdurma genellikle daha önce keser
+  patience: 3                  # doğrulama F1 bu kadar epoch iyileşmezse dur
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  fp16: true
+
+bio:
+  fuzzy_threshold: 80          # rapidfuzz partial_ratio alt sınırı (0-100)
+  # TOTAL değeri fişte birden çok yerde geçerse:
+  #   keyword: yalnızca önündeki anahtar kelimeye göre seçilen tek yer etiketlenir
+  #   all:     hepsi etiketlenir
+  # Karar kuralı (sonuçlardan önce belirlendi): 'all' doğrulamada en az 2 fiş
+  # daha iyi değilse 'keyword' kalır.
+  total_label: keyword
+  total_lookback: 4            # aynı satırda, değerin solunda bakılan kelime sayısı
+  total_pos: [TOTAL, NETT, NET, PAYABLE, DUE, AMOUNT, AMT, GRAND, INCL, INCLUSIVE]
+  total_neg: [SUBTOTAL, SUB, EXCL, EXCLUDING, QTY, CASH, CHANGE, TENDER, TENDERED, PAID, CREDIT, CARD, VISA]

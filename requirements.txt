@@ -1,0 +1,15 @@
+# Python 3.12 ile denendi (Windows 11, GTX 1650 Ti 4 GB).
+# PyTorch'u önce kendi CUDA sürümünüze göre kurun (README'ye bakın), sonra: pip install -r requirements.txt
+torch==2.14.1
+transformers==5.26.0
+accelerate==1.16.0
+huggingface_hub==2.6.0
+pyarrow==26.0.1
+pytesseract==0.3.13
+pillow==13.0.0
+numpy==2.5.4
+PyYAML==6.0.4
+RapidFuzz==3.14.7
+seqeval==1.2.2
+jiwer==4.0.0
+gradio==6.33.0

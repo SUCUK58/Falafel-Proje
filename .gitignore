@@ -1,0 +1,26 @@
+# Python / ortam
+.venv/
+__pycache__/
+*.pyc
+
+# Veri: download_data.py ile indirilir, diğerleri betiklerle yeniden üretilir
+data/
+
+# Model ağırlıkları (her biri ~430 MB; GitHub'ın 100 MB sınırını aşar). Eğitim günlükleri ve özetleri depoda kalır.
+models/*/best/
+models/*/checkpoints/
+
+# Kişisel ve geçici dosyalar
+CLAUDE.md
+.claude/
+eğitim
+*.log
+.gradio/
+flagged/
+
+# Ablation görüntü klasörleri (dump_images.py ve ekipten gelen görüntüler)
+/ablation/
+
+# Ödev-1 öneri PDF'i (kişisel bilgiler içerebilir; eklemek için bu satırı silin)
+Falafel_Odev1_Proje_Onerisi.pdf
+
